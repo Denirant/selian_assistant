@@ -1,0 +1,1 @@
+import { NextResponse } from 'next/server'; import { one,mask } from '@/lib/db'; export function GET(_:Request,{params}:{params:Promise<{number:string}>}){return params.then(({number})=>{const o=one('SELECT * FROM orders WHERE number=?',number.toUpperCase());return o?NextResponse.json({...o,phone:mask(o.phone)}):NextResponse.json({error:'Заказ не найден'},{status:404})})}
